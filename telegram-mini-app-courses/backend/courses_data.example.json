@@ -1,0 +1,72 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "title": "Python для Начинающих",
+      "description": "Полный курс Python с нуля - от базов до OOP. Идеально для начинающих программистов!",
+      "lessons": [
+        {
+          "id": 1,
+          "title": "Урок 1: Введение в Python",
+          "video_url": "https://www.youtube.com/embed/jNQXAC9IVRw",
+          "description": "Знакомство с языком Python. История, особенности и первые шаги.",
+          "created_at": "2024-01-01T10:00:00"
+        },
+        {
+          "id": 2,
+          "title": "Урок 2: Переменные и типы данных",
+          "video_url": "https://www.youtube.com/embed/jNQXAC9IVRw",
+          "description": "Изучаем переменные, типы данных и операции с ними в Python.",
+          "created_at": "2024-01-02T10:00:00"
+        },
+        {
+          "id": 3,
+          "title": "Урок 3: Условные операторы",
+          "video_url": "https://www.youtube.com/embed/jNQXAC9IVRw",
+          "description": "If, elif, else - как управлять потоком выполнения программы.",
+          "created_at": "2024-01-03T10:00:00"
+        }
+      ],
+      "created_at": "2024-01-01T09:00:00"
+    },
+    {
+      "id": 2,
+      "title": "Web Разработка с HTML/CSS/JS",
+      "description": "Научитесь создавать красивые веб-сайты с современным стеком технологий.",
+      "lessons": [
+        {
+          "id": 4,
+          "title": "Урок 1: HTML5 Основы",
+          "video_url": "https://www.youtube.com/embed/jNQXAC9IVRw",
+          "description": "Структура HTML5, семантика и лучшие практики.",
+          "created_at": "2024-01-04T10:00:00"
+        },
+        {
+          "id": 5,
+          "title": "Урок 2: CSS3 Стили",
+          "video_url": "https://www.youtube.com/embed/jNQXAC9IVRw",
+          "description": "Используем CSS3 для красивого оформления веб-страниц.",
+          "created_at": "2024-01-05T10:00:00"
+        }
+      ],
+      "created_at": "2024-01-04T09:00:00"
+    },
+    {
+      "id": 3,
+      "title": "JavaScript для Профессионалов",
+      "description": "Углубленный курс JavaScript - ES6+, асинхронность, паттерны.",
+      "lessons": [
+        {
+          "id": 6,
+          "title": "Урок 1: ES6 Синтаксис",
+          "video_url": "https://www.youtube.com/embed/jNQXAC9IVRw",
+          "description": "Стрелочные функции, деструктуризация, классы в JavaScript.",
+          "created_at": "2024-01-06T10:00:00"
+        }
+      ],
+      "created_at": "2024-01-06T09:00:00"
+    }
+  ],
+  "next_course_id": 4,
+  "next_lesson_id": 7
+}

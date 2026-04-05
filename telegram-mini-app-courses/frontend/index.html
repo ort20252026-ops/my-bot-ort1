@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн Курсы - Telegram Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- HEADER -->
+        <header class="header">
+            <h1 class="header-title">📚 Мои Курсы</h1>
+            <button id="adminBtn" class="admin-btn" style="display:none;">⚙️ Админ</button>
+        </header>
+
+        <!-- ГЛАВНАЯ СТРАНИЦА - СПИСОК КУРСОВ -->
+        <div id="coursesView" class="main-view">
+            <div id="coursesList" class="courses-list">
+                <!-- Курсы будут загружены здесь -->
+            </div>
+            <div id="loadingCourses" class="loading">Загрузка курсов...</div>
+        </div>
+
+        <!-- СТРАНИЦА УРОКА -->
+        <div id="lessonView" class="main-view" style="display:none;">
+            <button id="backFromLesson" class="back-btn">← Назад</button>
+            <div class="lesson-container">
+                <h2 id="lessonTitle" class="lesson-title"></h2>
+                <div class="video-wrapper">
+                    <iframe id="videoPlayer" 
+                            class="video-player"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <p id="lessonDescription" class="lesson-description"></p>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА КУРСА (СПИСОК УРОКОВ) -->
+        <div id="courseView" class="main-view" style="display:none;">
+            <button id="backFromCourse" class="back-btn">← Назад</button>
+            <h2 id="courseTitle" class="course-page-title"></h2>
+            <div id="lessonsList" class="lessons-list">
+                <!-- Уроки будут загружены здесь -->
+            </div>
+        </div>
+    </div>
+
+    <script src="static/script.js"></script>
+</body>
+</html>

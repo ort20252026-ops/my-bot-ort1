@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "telegram-mini-app-courses"
+version = "0.1.0"
+description = "Telegram Mini App for online courses"
+authors = ["Your Name <your.email@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+Flask = "2.3.3"
+Flask-CORS = "4.0.0"
+python-telegram-bot = "20.3"
+gunicorn = "21.2.0"
+requests = "2.31.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

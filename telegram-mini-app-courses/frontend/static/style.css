@@ -1,0 +1,549 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #0088cc;
+    --primary-dark: #0077b5;
+    --secondary-color: #31a24c;
+    --danger-color: #e53935;
+    --bg-color: #f5f5f5;
+    --bg-dark: #ffffff;
+    --text-color: #222;
+    --text-light: #666;
+    --border-color: #ddd;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Поддержка темного режима Telegram */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #1a1a1a;
+        --bg-dark: #262626;
+        --text-color: #fff;
+        --text-light: #aaa;
+        --border-color: #444;
+    }
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.admin-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.admin-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.admin-btn:active {
+    transform: translateY(0);
+}
+
+/* VIEWS */
+.main-view {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.main-view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* КНОПКИ НАЗАД */
+.back-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 16px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.back-btn:hover {
+    background: var(--primary-dark);
+    transform: translateX(-2px);
+}
+
+.back-btn:active {
+    transform: translateX(0);
+}
+
+/* КУРСЫ - СПИСОК */
+.courses-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.course-card {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.course-card:active {
+    transform: translateY(-2px);
+}
+
+.course-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.course-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.course-card-desc {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.course-card-lessons-count {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* УРОКИ - СПИСОК */
+.lessons-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+}
+
+.lesson-item {
+    background: var(--bg-dark);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--primary-color);
+    box-shadow: var(--shadow);
+}
+
+.lesson-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.lesson-item-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.lesson-item-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+}
+
+/* ВИДЕО ПЛЕЕР */
+.lesson-container {
+    padding: 16px;
+    max-width: 100%;
+}
+
+.lesson-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-color);
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 */
+    margin-bottom: 16px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.video-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lesson-description {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 12px;
+    background: var(--bg-dark);
+    border-radius: 8px;
+}
+
+/* АДМИН ПАНЕЛЬ */
+.admin-section {
+    background: var(--bg-dark);
+    margin: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.admin-section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-color);
+}
+
+/* ФОРМЫ И INPUTS */
+.input-field {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 136, 204, 0.1);
+}
+
+.input-field::placeholder {
+    color: var(--text-light);
+}
+
+/* КНОПКИ */
+.btn {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    font-family: inherit;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+    width: auto;
+    padding: 8px 12px;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.btn-danger:hover {
+    background: #d32f2f;
+}
+
+/* АДМИН КУРСЫ */
+.admin-courses-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.admin-course-card {
+    background: var(--bg-color);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    animation: slideUp 0.4s ease;
+}
+
+.admin-course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.admin-course-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+    flex: 1;
+    word-break: break-word;
+}
+
+.delete-course-btn {
+    flex-shrink: 0;
+}
+
+.admin-lessons-list {
+    margin-bottom: 16px;
+}
+
+.admin-lesson-item {
+    background: var(--bg-dark);
+    border-left: 3px solid var(--secondary-color);
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.admin-lesson-title {
+    flex: 1;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.delete-lesson-btn {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.delete-lesson-btn:hover {
+    background: #d32f2f;
+}
+
+.add-lesson-form {
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+}
+
+.add-lesson-form .input-field {
+    margin-bottom: 8px;
+}
+
+.add-lesson-form .btn-secondary {
+    margin-bottom: 0;
+}
+
+/* LOADING */
+.loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+    font-size: 16px;
+}
+
+/* ОБРАБОТКА ОШИБОК */
+.error-message {
+    background: #ffebee;
+    color: var(--danger-color);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--danger-color);
+}
+
+.success-message {
+    background: #e8f5e9;
+    color: var(--secondary-color);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--secondary-color);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .header {
+        padding: 16px;
+    }
+
+    .header-title {
+        font-size: 20px;
+    }
+
+    .courses-list {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .course-card {
+        padding: 12px;
+    }
+
+    .course-card-title {
+        font-size: 16px;
+    }
+
+    .lesson-title {
+        font-size: 18px;
+    }
+}
+
+/* ОЧЕНЬ МОБИЛЬНЫЕ УСТРОЙСТВА */
+@media (max-width: 480px) {
+    .header-title {
+        font-size: 18px;
+    }
+
+    .admin-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .course-card-title {
+        font-size: 15px;
+    }
+
+    .btn {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .input-field {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .admin-course-header {
+        flex-direction: column;
+    }
+
+    .delete-course-btn {
+        width: 100%;
+    }
+}

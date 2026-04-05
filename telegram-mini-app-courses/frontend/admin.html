@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ Панель - Онлайн Курсы</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div id="adminApp">
+        <!-- HEADER -->
+        <header class="header">
+            <h1 class="header-title">⚙️ Админ Панель</h1>
+            <button id="backToApp" class="admin-btn">← Вернуться</button>
+        </header>
+
+        <!-- ДОБАВЛЕНИЕ КУРСА -->
+        <div class="admin-section">
+            <h2>📝 Добавить Курс</h2>
+            <input type="text" id="courseTitle" class="input-field" placeholder="Название курса">
+            <input type="text" id="courseDesc" class="input-field" placeholder="Описание курса (опционально)">
+            <button id="addCourseBtn" class="btn btn-primary">✅ Добавить Курс</button>
+        </div>
+
+        <!-- СПИСОК КУРСОВ И УПРАВЛЕНИЕ -->
+        <div class="admin-section">
+            <h2>📚 Курсы</h2>
+            <div id="adminCoursesList" class="admin-courses-list">
+                <p class="loading">Загрузка курсов...</p>
+            </div>
+        </div>
+
+        <!-- ШАБЛОН ДЛЯ КУРСА В АДМИН ПАНЕЛИ -->
+        <template id="adminCourseTemplate">
+            <div class="admin-course-card">
+                <div class="admin-course-header">
+                    <h3 class="admin-course-title"></h3>
+                    <button class="delete-course-btn btn btn-danger">🗑️ Удалить</button>
+                </div>
+                <div class="admin-lessons-list"></div>
+                <div class="add-lesson-form">
+                    <input type="text" class="lesson-title-input input-field" placeholder="Название урока">
+                    <input type="text" class="lesson-video-url-input input-field" placeholder="YouTube ссылка (https://youtu.be/...)">
+                    <input type="text" class="lesson-desc-input input-field" placeholder="Описание урока (опционально)">
+                    <button class="add-lesson-btn btn btn-secondary">➕ Добавить Урок</button>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <script src="static/script.js"></script>
+    <script src="static/admin-script.js"></script>
+</body>
+</html>
